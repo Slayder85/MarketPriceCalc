@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPriceCalc</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> MarketPriceCalc</h1>
+            <div class="header-controls">
+                <button id="theme-toggle" title="Переключить тему"><i class="fas fa-moon"></i></button>
+                <button id="export-btn" title="Экспорт каталога"><i class="fas fa-download"></i></button>
+                <button id="import-btn" title="Импорт каталога"><i class="fas fa-upload"></i></button>
+                <button id="clear-all-btn" title="Очистить всё" style="color: #e74c3c;"><i class="fas fa-trash"></i></button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Каталог -->
+            <div class="section catalog-section">
+                <div class="section-header">
+                    <h2>Каталог товаров</h2>
+                    <button id="add-category-btn"><i class="fas fa-plus"></i> Категория</button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Поиск товаров...">
+                </div>
+
+                <div id="catalog-tree" class="catalog-tree"></div>
+            </div>
+
+            <!-- Калькулятор -->
+            <div class="section calculator-section">
+                <h2>Калькулятор</h2>
+                
+                <div class="selected-item">
+                    <label>Выбранный товар:</label>
+                    <div id="selected-product" class="product-display">Выберите товар из каталога</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="quantity">Количество</label>
+                    <input type="number" id="quantity" step="0.01" value="1" min="0.01">
+                    <span id="unit-display" class="unit"></span>
+                </div>
+
+                <div class="price-display">
+                    <div class="price-row">
+                        <span>Цена за единицу:</span>
+                        <input type="number" id="unit-price-input" step="0.01" style="width: 140px; font-size: 18px; padding: 6px; border: 2px solid #3498db; border-radius: 8px; text-align: right;" onchange="updateSelectedPrice()">
+                        <span style="margin-left: 8px;">₽</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Итого:</span>
+                        <strong id="total-price" class="big-price">0.00 ₽</strong>
+                    </div>
+                </div>
+
+                <button id="add-to-check-btn" class="primary-btn" disabled>Добавить в чек</button>
+            </div>
+
+            <!-- Чек -->
+            <div class="section check-section">
+                <div class="section-header">
+                    <h2>Чек <span id="check-count">(0)</span></h2>
+                    <button id="clear-check-btn"><i class="fas fa-trash"></i></button>
+                </div>
+                
+                <div id="check-list" class="check-list"></div>
+                
+                <div class="check-total">
+                    <strong>ИТОГО: <span id="check-total">0.00 ₽</span></strong>
+                </div>
+                
+                <button id="new-check-btn" class="secondary-btn">Новый чек</button>
+                
+                <div class="history-section">
+                    <h3 style="margin: 15px 0 10px;">История продаж сегодня</h3>
+                    <div id="sales-history" class="check-list" style="max-height: 250px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
